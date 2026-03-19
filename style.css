@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif;color:#111;background:#fff}
+.app-header{padding:20px;border-bottom:1px solid #eee}
+.app-header h1{margin:0;font-size:22px}
+.subtitle{margin:6px 0 0;color:#666;font-size:13px}
+.container{max-width:980px;margin:0 auto;padding:16px}
+.panel{margin:16px 0;padding:16px;border:1px solid #eee;border-radius:12px;background:#fafafa}
+.controls{display:grid;gap:12px}
+.control-group{display:flex;flex-direction:column;gap:6px}
+.control-group.inline{flex-direction:row;align-items:center;gap:12px}
+.label{font-weight:600;font-size:14px}
+input[type=file],select,button{font-size:16px;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
+button.primary{background:#111;color:#fff;border-color:#111}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:8px}
+.card{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card .thumb{width:100%;aspect-ratio:16/9;background:#f0f0f0;display:flex;align-items:center;justify-content:center}
+.card img{max-width:100%;display:block}
+.card .meta{padding:8px;display:flex;gap:8px;flex-wrap:wrap}
+.card .meta button{flex:1}
+.muted{color:#666}
+.app-footer{padding:16px;border-top:1px solid #eee;text-align:center;color:#666;font-size:12px}

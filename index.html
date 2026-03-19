@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>写真 一括トリミング</title>
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></scriptheader">
+    <h1>写真 一括トリミング</h1>
+    <p class="subtitle">ローカル処理・PWA対応（ホーム画面に追加でオフライン可）</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="controls">
+        <div class="control-group">
+          <label class="label">1) 写真を選ぶ</label>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+        </div>
+        <div class="control-group">
+          <label class="label">2) アスペクト比</label>
+          <select id="ratioSelect">
+            <option value="16:9" selected>16:9（横）</option>
+            <option value="9:16">9:16（縦）</option>
+            <option value="1:1">1:1</option>
+            <option value="3:4">3:4（縦）</option>
+            <option value="4:3">4:3（横）</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="label">3) 出力解像度</label>
+          <select id="resolutionSelect">
+            <option value="1920x1080" selected>フルHD 1920×1080（横）</option>
+            <option value="1080x1920">縦フルHD 1080×1920（縦）</option>
+            <option value="3840x2160">4K 3840×2160（横）</option>
+            <option value="2160x3840">縦4K 2160×3840（縦）</option>
+            <option value="1280x720">軽量 1280×720（横）</option>
+            <option value="720x1280">軽量 縦 720×1280（縦）</option>
+            <option value="auto">自動（長辺2048に合わせる）</option>
+          </select>
+        </div>
+        <div class="control-group inline">
+          <button id="processBtn" class="primary" disabled>選択◯枚を一括トリミング</button>
+          <button id="saveAllBtn" disabled>一括ダウンロード（ZIP）</button>
+          <button id="shareAllBtn" disabled>一括共有…</button>
+          <span id="progress" class="muted"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>プレビュー & 保存</h2>
+      <div id="preview" class="grid"></div>
+      <div class="hints">
+        <p class="muted">※ 複数同時保存はZIPまたは共有（自動で最適な枚数に分割）をご利用ください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© 2026 Photo Cropper PWA</small>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
